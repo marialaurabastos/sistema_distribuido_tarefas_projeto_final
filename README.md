@@ -25,8 +25,4 @@
 - `POST /tarefas` — Envia `{"titulo": "...", "usuario": "cliente1"}` -> Cria tarefa e retorna `201`.
 - `GET /tarefas?usuario=<nome>` — Retorna lista JSON de tarefas filtrada conforme permissão (`200`).
 - `PUT /tarefas/<id>` — Envia `{"estado": "concluída", "usuario": "cliente1"}` -> Atualiza estado e retorna `200` (ou `403`/`404`).
-=======
-## 3. Endpoints da API REST
-- `POST /tarefas` — Cadastra tarefa (`{"titulo": "...", "usuario": "cliente1"}`)
-- `GET /tarefas?usuario=<nome>` — Lista tarefas conforme permissão
-- `PUT /tarefas/<id>` — Atualiza estado (`{"estado": "concluída", "usuario": "cliente1"}`)
+
