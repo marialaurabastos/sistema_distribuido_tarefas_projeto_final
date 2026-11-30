@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.venv/
+__pycache__/
+*.py[cod]
+*.ova
+*.vdi
+*.iso
+*.db
+*.sqlite3
+id_ed25519*
+id_rsa*
+*.pem
