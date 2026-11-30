@@ -2,8 +2,8 @@
 
 # Alunos responsáveis
 - José Gomes - 
-- Maria Laura Bastos - @marialaurabastos
-- Matheus Henrique Fonseca - @Matheus-hfr
+- Maria Laura Bastos - [@marialaurabastos](https://github.com/marialaurabastos)
+- Matheus Henrique Fonseca - [@Matheus-hfr](https://github.com/Matheus-hfr)
 - Victor Campos - 
 
 ## 1. Infraestrutura (Rede Interna `lab-sd`)
@@ -21,7 +21,14 @@
   - `cliente3` lista todas as tarefas do sistema e pode alterar o estado de qualquer tarefa.
 - **Códigos HTTP:** `200` (sucesso), `201` (criado), `400` (dado inválido), `403` (sem permissão), `404` (tarefa inexistente).
 
+<<<<<<< HEAD
 ## 3. Contrato das Rotas HTTP (API REST)
 - `POST /tarefas` — Envia `{"titulo": "...", "usuario": "cliente1"}` -> Cria tarefa e retorna `201`.
 - `GET /tarefas?usuario=<nome>` — Retorna lista JSON de tarefas filtrada conforme permissão (`200`).
 - `PUT /tarefas/<id>` — Envia `{"estado": "concluída", "usuario": "cliente1"}` -> Atualiza estado e retorna `200` (ou `403`/`404`).
+=======
+## 3. Endpoints da API REST
+- `POST /tarefas` — Cadastra tarefa (`{"titulo": "...", "usuario": "cliente1"}`)
+- `GET /tarefas?usuario=<nome>` — Lista tarefas conforme permissão
+- `PUT /tarefas/<id>` — Atualiza estado (`{"estado": "concluída", "usuario": "cliente1"}`)
+>>>>>>> b47cc2c5f6282459e1c18f748a3532e94ebe27cd
