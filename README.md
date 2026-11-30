@@ -2,8 +2,8 @@
 
 # Alunos responsáveis
 - José Gomes - 
-- Maria Laura Bastos - @marialaurabastos
-- Matheus Henrique Fonseca - @Matheus-hfr
+- Maria Laura Bastos - [@marialaurabastos](https://github.com/marialaurabastos)
+- Matheus Henrique Fonseca - [@Matheus-hfr](https://github.com/Matheus-hfr)
 - Victor Campos - 
 
 ## 1. Infraestrutura (Rede Interna `lab-sd`)
