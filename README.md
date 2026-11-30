@@ -1,10 +1,10 @@
 # GAC129 — Sistema Distribuído de Gerenciamento de Tarefas (Grupo 03)
 
 # Alunos responsáveis
-- José Gomes
-- Maria Laura Bastos
-- Matheus Henrique Fonseca
-- Victor Campos
+- José Gomes - 
+- Maria Laura Bastos - @marialaurabastos
+- Matheus Henrique Fonseca - @Matheus-hfr
+- Victor Campos - 
 
 ## 1. Infraestrutura (Rede Interna `lab-sd`)
 - **servidor:** `192.168.50.10` (Porta `5000` / Python 3.14 + Flask)
