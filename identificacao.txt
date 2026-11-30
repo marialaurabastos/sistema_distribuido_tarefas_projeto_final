@@ -1,0 +1,13 @@
+GAC129 - Prototipação de Sistemas Embarcados
+
+Pre-Projeto: preparação do ambiente para o Sistema Distribuído de Gerenciamento de Tarefas
+
+Grupo: 03
+Turma: 73A
+
+Integrantes:
+- José Gomes
+- Maria Laura Bastos
+- Matheus Henrique Fonseca
+- Victor Campos
+

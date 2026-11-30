@@ -1,8 +1,8 @@
 # GAC129 — Sistema Distribuído de Gerenciamento de Tarefas (Grupo 03)
 
 # Alunos responsáveis
-- José Gomes Neto
-- Maria Laura Cardoso Bastos
+- José Gomes
+- Maria Laura Bastos
 - Matheus Henrique Fonseca
 - Victor Campos
 
