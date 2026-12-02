@@ -32,12 +32,12 @@ def get_tasks():
     user = request.args.get("usuario")
 
     if user not in ["cliente1", "cliente2", "cliente3"]:
-        return jsonify({"erro": "Usuário inválido"}), 400 
+        return jsonify({"erro": "Usuário inválido"}), 400  
     
     tasks = read_tasks()
 
     if user == "cliente3":
-        return jsonify(tasks), 200
+        return jsonify(tasks), 200 #200 - OK
     if user == "cliente1" or user == "cliente2":
         user_tasks = [t for t in tasks if t["responsavel"] == user]
         return jsonify(user_tasks), 200
@@ -65,7 +65,7 @@ def update_tasks(task_id):
             return jsonify(t), 200
 
     #caso o id não exista 
-    return jsonify({"erro": "Tarefa não encontrada"}), 404
+    return jsonify({"erro": "Tarefa não encontrada"}), 404 #404 - not found
 
 #--- OPCIONAL: DELETA TAREFA ---
 def delete_tasks(task_id):

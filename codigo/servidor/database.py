@@ -2,7 +2,7 @@ import json
 import os
 import threading
 
-# --- ARMAZENA DADOS ---
+# --- ARMAZENA DADOS --- 
 #guarda o nome do arquivo em uma constante
 FILE_NAME = "tasks.json"
 
