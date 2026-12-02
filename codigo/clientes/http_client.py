@@ -1,0 +1,1 @@
+# vai definir o endereço do servidor, criar a função generica de envio de requisições (GET, POST, PUT, DELETE) e tratar os erros http ou quedas de rede/servidor (try/except?)
