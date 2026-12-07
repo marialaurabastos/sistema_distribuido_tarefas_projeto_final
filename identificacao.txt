@@ -3,10 +3,9 @@ Projeto Final - Parte 2: Sistema Distribuído de Gerenciamento de Tarefas
 
 Grupo: 03
 Turma: 73A
-Data: 07/12/2026
 
 Integrantes:
-- José Gomes
+- José Gomes Pinheiro Neto - 202621068
 - Maria Laura Bastos - 202621074
-- Matheus Henrique
-- Victor Campos
+- Matheus Henrique Fonseca Ribeiro - 202621077
+- Victor Hugo Vitorino Campos - 202621276
