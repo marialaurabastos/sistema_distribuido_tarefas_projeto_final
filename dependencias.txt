@@ -1,0 +1,26 @@
+DEPENDÊNCIAS DO PROJETO - GAC129 (PARTE 2)
+Grupo: 03 | Turma: 73A | Data: 07/12/2026
+
+1. AMBIENTE BASE (TODAS AS 4 VMs: servidor, cliente1, cliente2 e cliente3)
+- Sistema Operacional: Alpine Linux (com interface gráfica Xfce)
+- Linguagem: Python 3.14.4
+- Ambiente virtual no servidor: /home/aluno/projeto-sd/.venv (criado com py3-virtualenv)
+
+2. VM SERVIDOR (192.168.50.10)
+Bibliotecas externas (instaladas via pip dentro de .venv):
+- Flask 3.1.x (framework web utilizado para expor a API REST HTTP)
+
+Módulos da biblioteca padrão do Python utilizados (nativos, sem instalação extra):
+- json (serialização e desserialização dos registros de tarefas em tasks.json)
+- os (verificação de existência do arquivo de dados)
+- threading (uso de threading.Lock() para controle de concorrência na leitura/escrita)
+
+3. VMs CLIENTES (cliente1: 192.168.50.11, cliente2: 192.168.50.12, cliente3: 192.168.50.13)
+Bibliotecas externas:
+- Nenhuma biblioteca externa necessária nos clientes (Flask não é instalado nos clientes).
+
+Módulos da biblioteca padrão do Python utilizados (nativos, sem instalação extra):
+- urllib.request (Request, urlopen para envio das requisições HTTP)
+- urllib.error (HTTPError, URLError para tratamento de erros HTTP e falhas de rede)
+- json (codificação e decodificação das mensagens JSON)
+- sys (leitura de argumento opcional de identificação via linha de comando)

@@ -1,0 +1,43 @@
+REGISTRO DE TESTES DA APLICAÇÃO - GAC129 (PARTE 2)
+Sistema Distribuído de Gerenciamento de Tarefas
+Grupo: 03 | Turma: 73A | Data: 07/12/2026
+
+================================================================================
+Identificacao do teste: Teste 01 - Cadastro de tarefas por clientes comuns
+Requisito verificado: Cadastro de novas tarefas e armazenamento compartilhado no servidor por clientes distintos em execução simultânea.
+Maquinas envolvidas: servidor (192.168.50.10), cliente1 (192.168.50.11), cliente2 (192.168.50.12)
+Situacao inicial e acao realizada: Servidor Flask ativo sem tarefas cadastradas. No cliente1, selecionada a opção 1 e cadastrada a tarefa "Estudar introducao a programacao". No cliente2, selecionada a opção 1 e cadastrada a tarefa "Estudar embarcados".
+Resultado esperado: O servidor deve registrar ambas as tarefas no arquivo tasks.json com IDs sequenciais (1 e 2), estado inicial "pendente", vinculadas aos respectivos responsáveis, retornando HTTP 201 e exibindo "[OK]" nos terminais.
+Resultado observado: Ambas as tarefas foram cadastradas com sucesso, recebendo ID 1 (cliente1) e ID 2 (cliente2), exibindo "[OK] Tarefa cadastrada com ID 1!" e "[OK] Tarefa cadastrada com ID 2!".
+Situacao e observacoes: Aprovado. Os clientes operaram simultaneamente sem conflito na gravação do arquivo JSON.
+Arquivo da evidencia: evidencias/teste_cadastro_tarefas_cliente1.jpeg e evidencias/teste_cadastro_tarefas_cliente2.jpeg
+
+================================================================================
+Identificacao do teste: Teste 02 - Isolamento de visualização vs. Visão administrativa
+Requisito verificado: Clientes comuns visualizam apenas suas próprias tarefas; o cliente3 (administrador) visualiza todas as tarefas do sistema com seus respectivos responsáveis.
+Maquinas envolvidas: servidor (192.168.50.10), cliente1 (192.168.50.11), cliente3 (192.168.50.13)
+Situacao inicial e acao realizada: Tarefas ID 1 (cliente1) e ID 2 (cliente2) cadastradas no servidor com estado "pendente". No cliente1, selecionada a opção 2 (Listar minhas tarefas). No cliente3, selecionada a opção 1 (Listar todas as tarefas).
+Resultado esperado: O cliente1 deve exibir apenas a tarefa ID 1. O cliente3 deve exibir tanto a tarefa ID 1 quanto a tarefa ID 2, indicando o responsável de cada uma.
+Resultado observado: O cliente1 listou exclusivamente a tarefa ID 1 ("Estudar introducao a programacao"), enquanto o cliente3 listou as tarefas ID 1 (Responsável: cliente1) e ID 2 (Responsável: cliente2).
+Situacao e observacoes: Aprovado. A filtragem por parâmetro usuario na rota GET /tasks funcionou conforme especificado.
+Arquivo da evidencia: evidencias/teste_isolamento_cliente1.jpeg e evidencias/teste_acesso_cliente3_admin.jpeg
+
+================================================================================
+Identificacao do teste: Teste 03 - Atualização de estado de tarefas (Clientes comuns e Admin)
+Requisito verificado: Clientes comuns alteram o estado de suas próprias tarefas; o cliente3 (administrador) altera o estado de qualquer tarefa independentemente de quem a cadastrou.
+Maquinas envolvidas: servidor (192.168.50.10), cliente1 (192.168.50.11), cliente2 (192.168.50.12), cliente3 (192.168.50.13)
+Situacao inicial e acao realizada: Tarefas ID 1 e ID 2 cadastradas. No cliente1, selecionada a opção 3 para concluir o ID 1 e opção 2 para conferir. No cliente2, selecionada a opção 3 para concluir o ID 2 e opção 2 para conferir. No cliente3, selecionada a opção 2 para alterar o estado da tarefa ID 2 para "concluida".
+Resultado esperado: O servidor deve retornar HTTP 200 ("[OK]") para todas as atualizações e refletir o estado "concluida" nas listagens subsequentes.
+Resultado observado: Todas as requisições retornaram confirmação "[OK] Tarefa concluída com sucesso!" / "[OK] Estado atualizado com sucesso!" e as listagens exibiram o estado atualizado para "concluida".
+Situacao e observacoes: Aprovado.
+Arquivo da evidencia: evidencias/teste_conclusao_listagem_cliente1.jpeg, evidencias/teste_isolamento_cliente2.jpeg e evidencias/teste_conclusao_admin.jpeg
+
+================================================================================
+Identificacao do teste: Teste 04 - Simulação de falha (Indisponibilidade do servidor)
+Requisito verificado: Tratamento de exceções de rede e exibição de mensagem adequada ao usuário quando o servidor está inacessível, sem encerrar abruptamente o programa cliente.
+Maquinas envolvidas: servidor (192.168.50.10), cliente3 (192.168.50.13)
+Situacao inicial e acao realizada: Com o cliente3 em execução, o processo do servidor Flask foi encerrado na VM servidor, simulando queda do serviço. Em seguida, no cliente3, foi selecionada a opção 1 (Listar todas as tarefas).
+Resultado esperado: A biblioteca urllib deve capturar URLError/OSError, exibir "[ERRO] Falha de conexão com o servidor." no terminal e retornar ao menu interativo sem quebrar a execução (sem traceback).
+Resultado observado: O cliente3 exibiu "[ERRO] Falha de conexão com o servidor." imediatamente após a tentativa de consulta e manteve o menu ativo sem encerrar o programa.
+Situacao e observacoes: Aprovado. Teste de falha obrigatório concluído com sucesso.
+Arquivo da evidencia: evidencias/teste_queda_servidor.jpeg
