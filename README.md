@@ -1,7 +1,5 @@
-================================================================================
 GAC129 — Sistema Distribuído de Gerenciamento de Tarefas (Grupo 03)
-Turma: 73A | Data: 07/12/2026
-================================================================================
+Turma: 73A
 
 ALUNOS RESPONSÁVEIS
 - José Gomes - @josegoms (https://github.com/josegoms)
