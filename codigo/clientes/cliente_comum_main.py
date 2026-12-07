@@ -25,7 +25,7 @@ def cadastrar_tarefa(cliente):
     # cadastrar tarefa: pede o título via input(), envia POST /tasks com {"titulo": ..., "usuario": usuario} e exibe [OK] (201) ou [ERRO]
     titulo = print("Digite o titulo da sua tarefa: ") 
     status = enviar_requisicao("/tasks", "POST", {"titulo": titulo, "usuario": cliente})
-    print("[OK]" if status == "201" else "[ERRO]")
+    print("[OK]" if status[0] == "201" else "[ERRO]")
 
 def listar_tarefas(cliente):
 
@@ -33,8 +33,8 @@ def listar_tarefas(cliente):
     tarefas = enviar_requisicao(f"/tasks?usuario=<{cliente}>", "GET")
 
     print("Tarefas cadastradas:\n")
-    if tarefas:
-        for tarefa in tarefas:
+    if tarefas[1]:
+        for tarefa in tarefas[1]:
             print(f"ID: {tarefa.id} | Titulo: {tarefa.titulo} | Estado: {tarefa.estado}")
 
 def concluir_tarefa(cliente):
@@ -42,9 +42,9 @@ def concluir_tarefa(cliente):
     # concluir tarefa: pede o ID da tarefa via input(), envia PUT /tasks/<id> com {"usuario": usuario, "estado": "concluida"} e exibe [OK] (200) ou [ERRO] (403/404)
     id = input("Digite o id correspondente a tarefa que deseja concluir: ")
     status = enviar_requisicao(f"/tasks/<{id}>", "PUT", {"usuario": cliente, "estado": "concluida"})
-    if status == "200":
+    if status[0] == "200":
         print("[OK]")
-    elif status in ["403", "404"]:
+    elif status[0] in ["403", "404"]:
         print("[ERRO]")
 
 def excluir_tarefa(cliente):
@@ -52,9 +52,9 @@ def excluir_tarefa(cliente):
     # excluir tarefa: pede o ID da tarefa via input(), envia DELETE /tasks/<id>?usuario=<usuario> e exibe [OK] (200) ou [ERRO] (403/404)
     id = input("Digite o id correspondente a tarefa que deseja excluir: ")
     status = enviar_requisicao(f"/tasks/<{id}>?usuario=<{cliente}>", "DELETE")
-    if status == "200":
+    if status[0] == "200":
         print("[OK]")
-    elif status in ["403", "404"]:
+    elif status[0] in ["403", "404"]:
         print("[ERRO]")
 
 # --- MENU INTERATIVO ---

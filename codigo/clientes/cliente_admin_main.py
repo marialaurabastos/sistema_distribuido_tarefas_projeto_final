@@ -18,8 +18,8 @@ def listar_todas_tarefas(cliente):
     tarefas = enviar_requisicao(f"/tasks?usuario={cliente}", "GET")
 
     print("Tarefas cadastradas:\n")
-    if tarefas:
-        for tarefa in tarefas:
+    if tarefas[1]:
+        for tarefa in tarefas[1]:
             print(f"ID: {tarefa.id} | Titulo: {tarefa.titulo} | Estado: {tarefa.estado}")
 
 def alterar_estado():
@@ -31,20 +31,20 @@ def alterar_estado():
         estado = input("Digite o novo estado da tarefa: ")
 
     status = enviar_requisicao(f"/tasks/<{id}>", "PUT", {"estado": estado})
-    print("[ERRO]" if status in ["400", "404"] else "[OK]")
+    print("[ERRO]" if status[0] in ["400", "404"] else "[OK]")
 
 def excluir_tarefa(cliente):
 
     # excluir qualquer tarefa: pede o ID da tarefa e envia DELETE /tasks/<id>?usuario=cliente3, exibindo sucesso ([OK]) ou erro ([ERRO] 404)
     id = input("Digite o id correspondente a tarefa que deseja excluir: ")
     status = enviar_requisicao(f"/tasks/<{id}>?usuario={cliente}", "DELETE")
-    print("[ERRO]" if status == "404" else "[OK]")
+    print("[ERRO]" if status[0] == "404" else "[OK]")
 
 def verificar_status():
     
     # verificar status do servidor: consulta GET /status para confirmar se o servidor está online
     status = enviar_requisicao("/status", "GET")
-    print(status)
+    print(status[1])
 
 # --- MENU INTERATIVO ---
 def menu(cliente):
