@@ -2,10 +2,10 @@ GAC129 — Sistema Distribuído de Gerenciamento de Tarefas (Grupo 03)
 Turma: 73A
 
 ALUNOS RESPONSÁVEIS
-- José Gomes - @josegoms[(https://github.com/josegoms)]
-- Maria Laura Bastos - @marialaurabastos[(https://github.com/marialaurabastos)]
-- Matheus Henrique Fonseca - @Matheus-hfr[(https://github.com/Matheus-hfr)]
-- Victor Campos - @victor531-07[(https://github.com/victor531-07)]
+- José Gomes - @josegoms (https://github.com/josegoms)
+- Maria Laura Bastos - @marialaurabastos (https://github.com/marialaurabastos)
+- Matheus Henrique Fonseca - @Matheus-hfr (https://github.com/Matheus-hfr)
+- Victor Campos - @victor531-07 (https://github.com/victor531-07)
 
 --------------------------------------------------------------------------------
 1. AMBIENTE E INFRAESTRUTURA (REDE INTERNA lab-sd)
