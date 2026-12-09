@@ -1,5 +1,5 @@
 DEPENDÊNCIAS DO PROJETO - GAC129 (PARTE 2)
-Grupo: 03 | Turma: 73A | Data: 07/12/2026
+Grupo: 03 | Turma: 73A
 
 1. AMBIENTE BASE (TODAS AS 4 VMs: servidor, cliente1, cliente2 e cliente3)
 - Sistema Operacional: Alpine Linux (com interface gráfica Xfce)
